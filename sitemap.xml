@@ -6,6 +6,11 @@
         <loc>https://fabriciomichael.github.io/readio-docs/</loc>
     </url>
 
+    <!-- English website -->
+    <url>
+        <loc>https://fabriciomichael.github.io/readio-docs/en/</loc>
+    </url>
+
     <!-- Portuguese documentation -->
     <url>
         <loc>https://fabriciomichael.github.io/readio-docs/docs/pt/book/</loc>
