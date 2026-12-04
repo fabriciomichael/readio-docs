@@ -39,6 +39,7 @@ jobs:
           mkdir -p _site/docs/en
 
           cp index.html _site/
+          cp googleb461de2512ab94e2.html _site/
           cp -r assets _site/assets
 
           cp -r docs/pt/book _site/docs/pt/book
