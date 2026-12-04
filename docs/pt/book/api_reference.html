@@ -1,9 +1,9 @@
 <!DOCTYPE HTML>
-<html lang="en" class="light sidebar-visible" dir="ltr">
+<html lang="pt" class="light sidebar-visible" dir="ltr">
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
-        <title>Chapter 1 - readio — English Documentation</title>
+        <title>Referência da API - readio — Documentação em Português</title>
 
 
         <!-- Custom HTML head -->
@@ -35,10 +35,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-3fa690f8.js";
+            window.path_to_searchindex_js = "searchindex-052de6ad.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-e19b1524.js"></script>
+        <script src="toc-4b99196e.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -137,7 +137,7 @@
                         </button>
                     </div>
 
-                    <h1 class="menu-title">readio — English Documentation</h1>
+                    <h1 class="menu-title">readio — Documentação em Português</h1>
 
                     <div class="right-buttons">
                         <a href="print.html" title="Print this book" aria-label="Print this book">
@@ -174,12 +174,271 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h1 id="chapter-1"><a class="header" href="#chapter-1">Chapter 1</a></h1>
+                        <h1 id="referência-da-api"><a class="header" href="#referência-da-api">Referência da API</a></h1>
+<p>Esta página apresenta uma visão geral da API pública do <strong>readio 0.2.1</strong>.</p>
+<p>A biblioteca está organizada em dois módulos principais:</p>
+<ul>
+<li><code>input</code> — leitura e validação de dados.</li>
+<li><code>terminal</code> — formatação, controlo do terminal e componentes interactivos.</li>
+</ul>
+<h2 id="1-módulo-input"><a class="header" href="#1-módulo-input">1. Módulo input</a></h2>
+<p>O módulo <code>input</code> disponibiliza funções para receber e converter dados introduzidos pelo utilizador.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Função</th><th>Tipo de retorno</th><th>Descrição</th></tr>
+</thead>
+<tbody>
+<tr><td><code>input()</code></td><td><code>io::Result&lt;String&gt;</code></td><td>Lê uma linha de texto.</td></tr>
+<tr><td><code>prompt(mensagem)</code></td><td><code>io::Result&lt;String&gt;</code></td><td>Apresenta uma mensagem e lê texto.</td></tr>
+<tr><td><code>input_int(mensagem)</code></td><td><code>io::Result&lt;i64&gt;</code></td><td>Lê um número inteiro.</td></tr>
+<tr><td><code>input_float(mensagem)</code></td><td><code>io::Result&lt;f64&gt;</code></td><td>Lê um número decimal finito.</td></tr>
+<tr><td><code>input_parse&lt;T&gt;(mensagem)</code></td><td><code>io::Result&lt;T&gt;</code></td><td>Converte a entrada para um tipo específico.</td></tr>
+<tr><td><code>confirm(mensagem)</code></td><td><code>io::Result&lt;bool&gt;</code></td><td>Solicita uma confirmação.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="importar-as-funções"><a class="header" href="#importar-as-funções">Importar as funções</a></h3>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>use readio::{
+    confirm,
+    input,
+    input_float,
+    input_int,
+    input_parse,
+    prompt,
+};
+<span class="boring">}</span></code></pre>
+<h2 id="2-módulo-terminal"><a class="header" href="#2-módulo-terminal">2. Módulo terminal</a></h2>
+<p>O módulo <code>terminal</code> reúne funcionalidades de formatação, controlo do cursor, limpeza do ecrã e componentes interactivos.</p>
+<h3 id="21-cores"><a class="header" href="#21-cores">2.1. Cores</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Função</th><th>Descrição</th></tr>
+</thead>
+<tbody>
+<tr><td><code>red()</code></td><td>Texto vermelho.</td></tr>
+<tr><td><code>green()</code></td><td>Texto verde.</td></tr>
+<tr><td><code>yellow()</code></td><td>Texto amarelo.</td></tr>
+<tr><td><code>blue()</code></td><td>Texto azul.</td></tr>
+<tr><td><code>cyan()</code></td><td>Texto ciano.</td></tr>
+<tr><td><code>magenta()</code></td><td>Texto magenta.</td></tr>
+<tr><td><code>white()</code></td><td>Texto branco.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="22-estilos"><a class="header" href="#22-estilos">2.2. Estilos</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Função</th><th>Descrição</th></tr>
+</thead>
+<tbody>
+<tr><td><code>bold()</code></td><td>Negrito.</td></tr>
+<tr><td><code>dim()</code></td><td>Texto atenuado.</td></tr>
+<tr><td><code>italic()</code></td><td>Itálico.</td></tr>
+<tr><td><code>underline()</code></td><td>Sublinhado.</td></tr>
+<tr><td><code>reverse()</code></td><td>Inversão de cores.</td></tr>
+<tr><td><code>strikethrough()</code></td><td>Texto riscado.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="23-mensagens-de-estado"><a class="header" href="#23-mensagens-de-estado">2.3. Mensagens de estado</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Função</th><th>Descrição</th></tr>
+</thead>
+<tbody>
+<tr><td><code>success()</code></td><td>Mensagem de sucesso.</td></tr>
+<tr><td><code>error()</code></td><td>Mensagem de erro.</td></tr>
+<tr><td><code>warning()</code></td><td>Mensagem de aviso.</td></tr>
+<tr><td><code>info()</code></td><td>Mensagem informativa.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="24-controlo-do-terminal"><a class="header" href="#24-controlo-do-terminal">2.4. Controlo do terminal</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Função</th><th>Descrição</th></tr>
+</thead>
+<tbody>
+<tr><td><code>init_terminal()</code></td><td>Inicializa o suporte do terminal.</td></tr>
+<tr><td><code>clear()</code></td><td>Limpa o ecrã.</td></tr>
+<tr><td><code>clear_line()</code></td><td>Limpa a linha actual.</td></tr>
+<tr><td><code>clear_line_from_cursor()</code></td><td>Limpa a partir do cursor até ao fim da linha.</td></tr>
+<tr><td><code>clear_line_to_cursor()</code></td><td>Limpa desde o início da linha até ao cursor.</td></tr>
+<tr><td><code>clear_screen_from_cursor()</code></td><td>Limpa desde o cursor até ao fim do ecrã.</td></tr>
+<tr><td><code>clear_screen_to_cursor()</code></td><td>Limpa desde o início do ecrã até ao cursor.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="25-controlo-do-cursor"><a class="header" href="#25-controlo-do-cursor">2.5. Controlo do cursor</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Função</th><th>Descrição</th></tr>
+</thead>
+<tbody>
+<tr><td><code>cursor_home()</code></td><td>Posiciona o cursor no início.</td></tr>
+<tr><td><code>cursor_to(row, column)</code></td><td>Posiciona o cursor numa coordenada.</td></tr>
+<tr><td><code>cursor_up()</code></td><td>Move o cursor para cima.</td></tr>
+<tr><td><code>cursor_down()</code></td><td>Move o cursor para baixo.</td></tr>
+<tr><td><code>cursor_left()</code></td><td>Move o cursor para a esquerda.</td></tr>
+<tr><td><code>cursor_right()</code></td><td>Move o cursor para a direita.</td></tr>
+<tr><td><code>cursor_hide()</code></td><td>Oculta o cursor.</td></tr>
+<tr><td><code>cursor_show()</code></td><td>Mostra o cursor.</td></tr>
+<tr><td><code>cursor_blink()</code></td><td>Controla o piscar do cursor.</td></tr>
+<tr><td><code>cursor_save()</code></td><td>Guarda a posição do cursor.</td></tr>
+<tr><td><code>cursor_restore()</code></td><td>Recupera a posição guardada.</td></tr>
+<tr><td><code>cursor_reset()</code></td><td>Reinicia o estado do cursor.</td></tr>
+<tr><td><code>cursor_position()</code></td><td>Consulta a posição actual do cursor.</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Nota:</strong> <code>cursor_to()</code> utiliza coordenadas baseadas em 1.</p>
+<h3 id="26-controlo-de-scroll"><a class="header" href="#26-controlo-de-scroll">2.6. Controlo de scroll</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Função</th><th>Descrição</th></tr>
+</thead>
+<tbody>
+<tr><td><code>scroll_up()</code></td><td>Desloca o conteúdo para cima.</td></tr>
+<tr><td><code>scroll_down()</code></td><td>Desloca o conteúdo para baixo.</td></tr>
+<tr><td><code>scroll_region()</code></td><td>Define uma região de scroll.</td></tr>
+<tr><td><code>scroll_reset()</code></td><td>Reinicia a região de scroll.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="3-tipos-e-componentes"><a class="header" href="#3-tipos-e-componentes">3. Tipos e componentes</a></h2>
+<p>Os seguintes tipos estão disponíveis no módulo <code>terminal</code>:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Tipo</th><th>Descrição</th></tr>
+</thead>
+<tbody>
+<tr><td><code>StyledText</code></td><td>Texto com formatação ANSI.</td></tr>
+<tr><td><code>Spinner</code></td><td>Indicador de actividade.</td></tr>
+<tr><td><code>SpinnerFrames</code></td><td>Conjuntos de animação do Spinner.</td></tr>
+<tr><td><code>SpinnerSpeed</code></td><td>Velocidades predefinidas do Spinner.</td></tr>
+<tr><td><code>ProgressBar</code></td><td>Barra de progresso.</td></tr>
+<tr><td><code>Table</code></td><td>Tabela para apresentação de dados.</td></tr>
+<tr><td><code>TableAlignment</code></td><td>Opções de alinhamento das colunas.</td></tr>
+<tr><td><code>Menu</code></td><td>Menu interactivo.</td></tr>
+<tr><td><code>Key</code></td><td>Representação de teclas.</td></tr>
+</tbody>
+</table>
+</div>
+<p>A função <code>read_key()</code> permite ler uma tecla pressionada no terminal.</p>
+<h3 id="importar-os-componentes"><a class="header" href="#importar-os-componentes">Importar os componentes</a></h3>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>use readio::{
+    ProgressBar,
+    Spinner,
+    SpinnerFrames,
+    SpinnerSpeed,
+    StyledText,
+};
+
+use readio::terminal::{
+    Key,
+    Menu,
+    Table,
+    TableAlignment,
+    read_key,
+};
+<span class="boring">}</span></code></pre>
+<h2 id="4-estrutura-dos-módulos"><a class="header" href="#4-estrutura-dos-módulos">4. Estrutura dos módulos</a></h2>
+<p>A organização geral da API é a seguinte:</p>
+<pre><code class="language-text">readio
+│
+├── input
+│   ├── input
+│   ├── prompt
+│   ├── input_int
+│   ├── input_float
+│   ├── input_parse
+│   └── confirm
+│
+└── terminal
+    ├── styled_text
+    ├── spinner
+    ├── progress_bar
+    ├── table
+    ├── menu
+    ├── key
+    ├── key_windows
+    ├── key_linux
+    └── key_macos
+</code></pre>
+<p>A estrutura apresenta os principais módulos e componentes da biblioteca.</p>
+<h2 id="5-importação-da-api"><a class="header" href="#5-importação-da-api">5. Importação da API</a></h2>
+<p>Podes importar as funções reexportadas directamente da raiz do crate:</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>use readio::{
+    confirm,
+    input,
+    input_float,
+    input_int,
+    input_parse,
+    prompt,
+    ProgressBar,
+    Spinner,
+    SpinnerFrames,
+    SpinnerSpeed,
+    StyledText,
+};
+<span class="boring">}</span></code></pre>
+<p>Para os componentes disponíveis através do módulo <code>terminal</code>, utiliza:</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>use readio::terminal::{
+    Key,
+    Menu,
+    Table,
+    TableAlignment,
+    read_key,
+};
+<span class="boring">}</span></code></pre>
+<h2 id="6-informações-do-projecto"><a class="header" href="#6-informações-do-projecto">6. Informações do projecto</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Propriedade</th><th>Valor</th></tr>
+</thead>
+<tbody>
+<tr><td>Nome</td><td><code>readio</code></td></tr>
+<tr><td>Versão documentada</td><td><code>0.2.1</code></td></tr>
+<tr><td>Linguagem</td><td>Rust</td></tr>
+<tr><td>Edition</td><td><code>2024</code></td></tr>
+<tr><td>Licença</td><td>MIT</td></tr>
+<tr><td>Dependências externas</td><td>Nenhuma</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="recursos-oficiais"><a class="header" href="#recursos-oficiais">Recursos oficiais</a></h3>
+<ul>
+<li><a href="https://github.com/fabriciomichael/readio">Repositório GitHub</a></li>
+<li><a href="https://crates.io/crates/readio">readio no crates.io</a></li>
+<li><a href="https://doc.rust-lang.org/">Documentação do Rust</a></li>
+</ul>
+<hr>
+<p><strong>readio — Terminal I/O simples, leve e multiplataforma para Rust.</strong></p>
 
                     </main>
 
                     <nav class="nav-wrapper" aria-label="Page navigation">
                         <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="examples.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
 
 
                         <div style="clear: both"></div>
@@ -188,6 +447,9 @@
             </div>
 
             <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="examples.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
 
             </nav>
 

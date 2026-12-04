@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-3fa690f8.js";
+            window.path_to_searchindex_js = "searchindex-052de6ad.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-e19b1524.js"></script>
+        <script src="toc-4b99196e.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -175,7 +175,1061 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h1 id="chapter-1"><a class="header" href="#chapter-1">Chapter 1</a></h1>
+                        <h1 id="introdução"><a class="header" href="#introdução">Introdução</a></h1>
+<h2 id="o-que-é-o-readio"><a class="header" href="#o-que-é-o-readio">O que é o readio?</a></h2>
+<p><strong>readio</strong> é uma biblioteca leve desenvolvida em Rust para simplificar a leitura de dados e a interação com o terminal em aplicações de linha de comandos (CLI).</p>
+<p>A biblioteca disponibiliza funções para receber e validar entradas do utilizador, apresentar mensagens formatadas e construir interfaces interactivas diretamente na consola.</p>
+<p>O seu principal objectivo é reduzir código repetitivo e oferecer uma API simples, organizada e fácil de utilizar.</p>
+<h2 id="principais-funcionalidades"><a class="header" href="#principais-funcionalidades">Principais funcionalidades</a></h2>
+<h3 id="1-entrada-de-dados"><a class="header" href="#1-entrada-de-dados">1. Entrada de dados</a></h3>
+<p>O readio disponibiliza funções para:</p>
+<ul>
+<li>Ler texto introduzido pelo utilizador.</li>
+<li>Solicitar valores através de mensagens personalizadas.</li>
+<li>Converter entradas para diferentes tipos de dados.</li>
+<li>Ler números inteiros e decimais.</li>
+<li>Solicitar confirmações.</li>
+</ul>
+<h3 id="2-formatação-do-terminal"><a class="header" href="#2-formatação-do-terminal">2. Formatação do terminal</a></h3>
+<p>É possível personalizar a apresentação de informações através de:</p>
+<ul>
+<li>Cores ANSI.</li>
+<li>Estilos de texto.</li>
+<li>Mensagens de sucesso, erro, aviso e informação.</li>
+<li>Posicionamento e movimentação do cursor.</li>
+<li>Controlo da apresentação do terminal.</li>
+</ul>
+<h3 id="3-componentes-interactivos"><a class="header" href="#3-componentes-interactivos">3. Componentes interactivos</a></h3>
+<p>A biblioteca também disponibiliza componentes para desenvolver interfaces de consola:</p>
+<ul>
+<li><strong>Spinner:</strong> indicador de operações em andamento.</li>
+<li><strong>ProgressBar:</strong> representação visual do progresso.</li>
+<li><strong>Table:</strong> apresentação de dados em tabelas.</li>
+<li><strong>Menu:</strong> menus interactivos navegáveis pelo teclado.</li>
+<li><strong>Key:</strong> identificação e leitura de teclas.</li>
+</ul>
+<h2 id="características"><a class="header" href="#características">Características</a></h2>
+<ul>
+<li><strong>Leve:</strong> sem dependências externas na versão actual.</li>
+<li><strong>Simples:</strong> funções intuitivas e fáceis de utilizar.</li>
+<li><strong>Organizada:</strong> funcionalidades separadas por módulos.</li>
+<li><strong>Multiplataforma:</strong> suporte direccionado para Windows, Linux e macOS.</li>
+<li><strong>Open source:</strong> disponibilizada sob a licença MIT.</li>
+</ul>
+<h2 id="tecnologias"><a class="header" href="#tecnologias">Tecnologias</a></h2>
+<p>O readio é desenvolvido utilizando:</p>
+<ul>
+<li><a href="https://www.rust-lang.org/">Rust</a> — linguagem de programação.</li>
+<li><a href="https://doc.rust-lang.org/cargo/">Cargo</a> — gestão de dependências e compilação.</li>
+<li>Sequências ANSI/VT — controlo e formatação do terminal.</li>
+</ul>
+<h2 id="repositório"><a class="header" href="#repositório">Repositório</a></h2>
+<p>O código-fonte está disponível no GitHub:</p>
+<p><a href="https://github.com/fabriciomichael/readio">github.com/fabriciomichael/readio</a></p>
+<h2 id="versão"><a class="header" href="#versão">Versão</a></h2>
+<p>A documentação corresponde à versão <strong>0.2.1</strong> da biblioteca.</p>
+<hr>
+<p><strong>readio — Terminal I/O simples, leve e multiplataforma para Rust.</strong></p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="instalação"><a class="header" href="#instalação">Instalação</a></h1>
+<h2 id="requisitos"><a class="header" href="#requisitos">Requisitos</a></h2>
+<p>Antes de utilizar o readio, certifica-te de que tens instalado:</p>
+<ul>
+<li><strong>Rust:</strong> versão 1.85 ou posterior.</li>
+<li><strong>Cargo:</strong> gestor de pacotes e ferramenta de compilação do Rust.</li>
+</ul>
+<p>Podes verificar as versões instaladas com:</p>
+<pre><code class="language-bash">rustc --version
+cargo --version
+</code></pre>
+<h2 id="adicionar-ao-projecto"><a class="header" href="#adicionar-ao-projecto">Adicionar ao projecto</a></h2>
+<p>No ficheiro <code>Cargo.toml</code> do teu projecto, adiciona o readio à secção <code>[dependencies]</code>:</p>
+<pre><code class="language-toml">[dependencies]
+readio = "0.2.1"
+</code></pre>
+<p>O Cargo irá descarregar automaticamente a biblioteca e as suas dependências.</p>
+<h2 id="verificar-a-instalação"><a class="header" href="#verificar-a-instalação">Verificar a instalação</a></h2>
+<p>No ficheiro <code>src/main.rs</code>, experimenta:</p>
+<pre class="playground"><code class="language-rust">use readio::prompt;
+
+fn main() -&gt; std::io::Result&lt;()&gt; {
+    let nome = prompt("Qual é o teu nome? ")?;
+
+    println!("Olá, {}!", nome);
+
+    Ok(())
+}</code></pre>
+<p>Executa o projecto:</p>
+<pre><code class="language-bash">cargo run
+</code></pre>
+<p>Se tudo estiver correctamente configurado, poderás introduzir o teu nome e receber uma mensagem de boas-vindas.</p>
+<h2 id="documentação-e-código-fonte"><a class="header" href="#documentação-e-código-fonte">Documentação e código-fonte</a></h2>
+<ul>
+<li><a href="https://github.com/fabriciomichael/readio">Repositório oficial no GitHub</a></li>
+<li><a href="https://crates.io/crates/readio">readio no crates.io</a></li>
+</ul>
+<hr>
+<p>No próximo capítulo, vamos explorar os primeiros passos com a biblioteca.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="primeiros-passos"><a class="header" href="#primeiros-passos">Primeiros passos</a></h1>
+<p>Neste capítulo, vamos criar um pequeno programa para conhecer a utilização básica do readio.</p>
+<h2 id="1-criar-um-projecto-rust"><a class="header" href="#1-criar-um-projecto-rust">1. Criar um projecto Rust</a></h2>
+<p>Se ainda não tens um projecto, cria um novo com:</p>
+<pre><code class="language-bash">cargo new meu-projecto
+cd meu-projecto
+</code></pre>
+<h2 id="2-adicionar-o-readio"><a class="header" href="#2-adicionar-o-readio">2. Adicionar o readio</a></h2>
+<p>No ficheiro <code>Cargo.toml</code>, adiciona:</p>
+<pre><code class="language-toml">[dependencies]
+readio = "0.2.1"
+</code></pre>
+<h2 id="3-primeiro-programa"><a class="header" href="#3-primeiro-programa">3. Primeiro programa</a></h2>
+<p>Abre o ficheiro <code>src/main.rs</code> e adiciona:</p>
+<pre class="playground"><code class="language-rust">use readio::{confirm, input_int, prompt};
+
+fn main() -&gt; std::io::Result&lt;()&gt; {
+    let nome = prompt("Qual é o teu nome? ")?;
+
+    let idade = input_int("Qual é a tua idade? ")?;
+
+    let continuar = confirm("Queres continuar? ")?;
+
+    println!("\n--- Resultado ---");
+    println!("Nome: {nome}");
+    println!("Idade: {idade}");
+    println!("Continuar: {continuar}");
+
+    Ok(())
+}</code></pre>
+<h2 id="4-executar-o-programa"><a class="header" href="#4-executar-o-programa">4. Executar o programa</a></h2>
+<p>No terminal, executa:</p>
+<pre><code class="language-bash">cargo run
+</code></pre>
+<p>O programa irá solicitar o nome, a idade e uma confirmação antes de apresentar os resultados.</p>
+<h2 id="5-compreender-o-código"><a class="header" href="#5-compreender-o-código">5. Compreender o código</a></h2>
+<p>Neste exemplo utilizámos três funções:</p>
+<ul>
+<li><code>prompt()</code>: apresenta uma mensagem e lê texto.</li>
+<li><code>input_int()</code>: solicita e valida um número inteiro.</li>
+<li><code>confirm()</code>: solicita uma resposta afirmativa ou negativa.</li>
+</ul>
+<p>Todas estas funções devolvem <code>io::Result</code>, permitindo tratar possíveis erros de entrada e saída.</p>
+<h2 id="próximo-capítulo"><a class="header" href="#próximo-capítulo">Próximo capítulo</a></h2>
+<p>No próximo capítulo, vamos explorar as funções de entrada de dados disponibilizadas pelo readio.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="entrada-de-dados"><a class="header" href="#entrada-de-dados">Entrada de dados</a></h1>
+<p>O módulo <code>input</code> disponibiliza funções para ler dados introduzidos pelo utilizador, converter valores e validar entradas na consola.</p>
+<p>Todas as funções principais devolvem <code>std::io::Result</code>, permitindo tratar erros de entrada e saída.</p>
+<h2 id="1-ler-texto"><a class="header" href="#1-ler-texto">1. Ler texto</a></h2>
+<p>A função <code>input()</code> lê uma linha introduzida pelo utilizador.</p>
+<pre class="playground"><code class="language-rust">use readio::input;
+
+fn main() -&gt; std::io::Result&lt;()&gt; {
+    println!("Introduz o teu nome:");
+
+    let nome = input()?;
+
+    println!("Olá, {nome}!");
+
+    Ok(())
+}</code></pre>
+<h2 id="2-apresentar-uma-mensagem-personalizada"><a class="header" href="#2-apresentar-uma-mensagem-personalizada">2. Apresentar uma mensagem personalizada</a></h2>
+<p>A função <code>prompt()</code> apresenta uma mensagem antes de aguardar a entrada.</p>
+<pre class="playground"><code class="language-rust">use readio::prompt;
+
+fn main() -&gt; std::io::Result&lt;()&gt; {
+    let nome = prompt("Qual é o teu nome? ")?;
+
+    println!("Olá, {nome}!");
+
+    Ok(())
+}</code></pre>
+<h2 id="3-ler-números-inteiros"><a class="header" href="#3-ler-números-inteiros">3. Ler números inteiros</a></h2>
+<p>A função <code>input_int()</code> solicita um número inteiro do tipo <code>i64</code>.</p>
+<p>Se o utilizador introduzir um valor inválido, a função volta a solicitar a entrada.</p>
+<pre class="playground"><code class="language-rust">use readio::input_int;
+
+fn main() -&gt; std::io::Result&lt;()&gt; {
+    let idade = input_int("Qual é a tua idade? ")?;
+
+    println!("Idade: {idade}");
+
+    Ok(())
+}</code></pre>
+<h2 id="4-ler-números-decimais"><a class="header" href="#4-ler-números-decimais">4. Ler números decimais</a></h2>
+<p>A função <code>input_float()</code> permite receber números decimais do tipo <code>f64</code>.</p>
+<p>A função volta a solicitar a entrada quando o valor não é válido ou não é finito.</p>
+<pre class="playground"><code class="language-rust">use readio::input_float;
+
+fn main() -&gt; std::io::Result&lt;()&gt; {
+    let altura = input_float("Introduz a tua altura: ")?;
+
+    println!("Altura: {altura}");
+
+    Ok(())
+}</code></pre>
+<h2 id="5-converter-entradas-para-outros-tipos"><a class="header" href="#5-converter-entradas-para-outros-tipos">5. Converter entradas para outros tipos</a></h2>
+<p>A função <code>input_parse()</code> permite converter a entrada para qualquer tipo que implemente <code>FromStr</code>.</p>
+<pre class="playground"><code class="language-rust">use readio::input_parse;
+
+fn main() -&gt; std::io::Result&lt;()&gt; {
+    let numero: u32 = input_parse("Introduz um número: ")?;
+
+    println!("Número: {numero}");
+
+    Ok(())
+}</code></pre>
+<p>Se a conversão falhar, a função volta a solicitar uma entrada válida.</p>
+<h2 id="6-solicitar-confirmações"><a class="header" href="#6-solicitar-confirmações">6. Solicitar confirmações</a></h2>
+<p>A função <code>confirm()</code> solicita uma resposta afirmativa ou negativa e devolve um valor booleano.</p>
+<p>Respostas aceites:</p>
+<ul>
+<li>Afirmativas: <code>s</code>, <code>sim</code>, <code>y</code>, <code>yes</code>.</li>
+<li>Negativas: <code>n</code>, <code>nao</code>, <code>não</code>, <code>no</code>.</li>
+</ul>
+<pre class="playground"><code class="language-rust">use readio::confirm;
+
+fn main() -&gt; std::io::Result&lt;()&gt; {
+    let continuar = confirm("Queres continuar? ")?;
+
+    if continuar {
+        println!("Vamos continuar!");
+    } else {
+        println!("Operação cancelada.");
+    }
+
+    Ok(())
+}</code></pre>
+<p>A função volta a solicitar a resposta quando recebe um valor inválido.</p>
+<h2 id="7-resumo-das-funções"><a class="header" href="#7-resumo-das-funções">7. Resumo das funções</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Função</th><th>Tipo devolvido</th><th>Descrição</th></tr>
+</thead>
+<tbody>
+<tr><td><code>input()</code></td><td><code>io::Result&lt;String&gt;</code></td><td>Lê texto.</td></tr>
+<tr><td><code>prompt()</code></td><td><code>io::Result&lt;String&gt;</code></td><td>Apresenta uma mensagem e lê texto.</td></tr>
+<tr><td><code>input_int()</code></td><td><code>io::Result&lt;i64&gt;</code></td><td>Lê um número inteiro.</td></tr>
+<tr><td><code>input_float()</code></td><td><code>io::Result&lt;f64&gt;</code></td><td>Lê um número decimal finito.</td></tr>
+<tr><td><code>input_parse&lt;T&gt;()</code></td><td><code>io::Result&lt;T&gt;</code></td><td>Converte a entrada para um tipo.</td></tr>
+<tr><td><code>confirm()</code></td><td><code>io::Result&lt;bool&gt;</code></td><td>Solicita uma confirmação.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="próximo-capítulo-1"><a class="header" href="#próximo-capítulo-1">Próximo capítulo</a></h2>
+<p>No próximo capítulo, vamos conhecer as funcionalidades de formatação e controlo do terminal.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="funcionalidades-do-terminal"><a class="header" href="#funcionalidades-do-terminal">Funcionalidades do terminal</a></h1>
+<p>O módulo <code>terminal</code> disponibiliza ferramentas para personalizar a apresentação de texto e controlar diferentes aspectos do terminal.</p>
+<h2 id="1-cores-de-texto"><a class="header" href="#1-cores-de-texto">1. Cores de texto</a></h2>
+<p>O readio permite apresentar texto com diferentes cores ANSI.</p>
+<p>Cores disponíveis:</p>
+<ul>
+<li><code>red()</code></li>
+<li><code>green()</code></li>
+<li><code>yellow()</code></li>
+<li><code>blue()</code></li>
+<li><code>cyan()</code></li>
+<li><code>magenta()</code></li>
+<li><code>white()</code></li>
+</ul>
+<p>Exemplo:</p>
+<pre class="playground"><code class="language-rust">use readio::terminal::{blue, cyan, green, red, yellow};
+
+fn main() {
+    println!("{}", red("Mensagem vermelha"));
+    println!("{}", green("Mensagem verde"));
+    println!("{}", yellow("Mensagem amarela"));
+    println!("{}", blue("Mensagem azul"));
+    println!("{}", cyan("Mensagem ciano"));
+}</code></pre>
+<h2 id="2-estilos-de-texto"><a class="header" href="#2-estilos-de-texto">2. Estilos de texto</a></h2>
+<p>Também é possível aplicar estilos para destacar informações:</p>
+<ul>
+<li><code>bold()</code> — negrito.</li>
+<li><code>dim()</code> — texto atenuado.</li>
+<li><code>italic()</code> — itálico.</li>
+<li><code>underline()</code> — sublinhado.</li>
+<li><code>reverse()</code> — inverte as cores de primeiro plano e fundo.</li>
+<li><code>strikethrough()</code> — texto riscado.</li>
+</ul>
+<p>Exemplo:</p>
+<pre class="playground"><code class="language-rust">use readio::terminal::{bold, italic, strikethrough, underline};
+
+fn main() {
+    println!("{}", bold("Texto em negrito"));
+    println!("{}", italic("Texto em itálico"));
+    println!("{}", underline("Texto sublinhado"));
+    println!("{}", strikethrough("Texto riscado"));
+}</code></pre>
+<h2 id="3-mensagens-de-estado"><a class="header" href="#3-mensagens-de-estado">3. Mensagens de estado</a></h2>
+<p>O readio disponibiliza funções para apresentar mensagens de diferentes estados:</p>
+<pre class="playground"><code class="language-rust">use readio::terminal::{error, info, success, warning};
+
+fn main() {
+    println!("{}", success("Operação concluída!"));
+    println!("{}", error("Ocorreu um erro."));
+    println!("{}", warning("Atenção!"));
+    println!("{}", info("Informação importante."));
+}</code></pre>
+<h2 id="4-styledtext"><a class="header" href="#4-styledtext">4. StyledText</a></h2>
+<p><code>StyledText</code> permite combinar texto com códigos de formatação ANSI.</p>
+<pre class="playground"><code class="language-rust">use readio::terminal::StyledText;
+
+fn main() {
+    let mensagem = StyledText::new("Olá, readio!")
+        .bold()
+        .green();
+
+    println!("{mensagem}");
+}</code></pre>
+<h2 id="5-inicialização-do-terminal"><a class="header" href="#5-inicialização-do-terminal">5. Inicialização do terminal</a></h2>
+<p>A função <code>init_terminal()</code> inicializa o suporte necessário para funcionalidades de terminal, incluindo o processamento de sequências ANSI em ambientes compatíveis.</p>
+<pre class="playground"><code class="language-rust">use readio::terminal::init_terminal;
+
+fn main() -&gt; std::io::Result&lt;()&gt; {
+    init_terminal()?;
+
+    println!("Terminal inicializado!");
+
+    Ok(())
+}</code></pre>
+<h2 id="6-limpeza-do-terminal"><a class="header" href="#6-limpeza-do-terminal">6. Limpeza do terminal</a></h2>
+<p>O readio disponibiliza funções para limpar o ecrã e linhas:</p>
+<ul>
+<li><code>clear()</code> — limpa o ecrã e posiciona o cursor no início.</li>
+<li><code>clear_line()</code> — limpa a linha actual.</li>
+<li><code>clear_line_from_cursor()</code> — limpa desde a posição actual do cursor até ao fim da linha.</li>
+<li><code>clear_line_to_cursor()</code> — limpa desde o início da linha até à posição actual.</li>
+<li><code>clear_screen_from_cursor()</code> — limpa desde a posição actual até ao fim do ecrã.</li>
+<li><code>clear_screen_to_cursor()</code> — limpa desde o início do ecrã até à posição actual.</li>
+</ul>
+<p>Exemplo:</p>
+<pre class="playground"><code class="language-rust">use readio::terminal::{clear, clear_line};
+
+fn main() {
+    let _ = clear();
+
+    println!("Ecrã limpo!");
+
+    let _ = clear_line();
+}</code></pre>
+<h2 id="7-controlo-do-cursor"><a class="header" href="#7-controlo-do-cursor">7. Controlo do cursor</a></h2>
+<p>É possível movimentar, ocultar, mostrar e guardar a posição do cursor.</p>
+<p>Entre as funções disponíveis estão:</p>
+<ul>
+<li><code>cursor_home()</code></li>
+<li><code>cursor_to(row, column)</code></li>
+<li><code>cursor_up()</code></li>
+<li><code>cursor_down()</code></li>
+<li><code>cursor_left()</code></li>
+<li><code>cursor_right()</code></li>
+<li><code>cursor_hide()</code></li>
+<li><code>cursor_show()</code></li>
+<li><code>cursor_save()</code></li>
+<li><code>cursor_restore()</code></li>
+<li><code>cursor_reset()</code></li>
+<li><code>cursor_blink()</code></li>
+<li><code>cursor_position()</code></li>
+</ul>
+<p>A função <code>cursor_to()</code> utiliza coordenadas baseadas em 1.</p>
+<p>Exemplo:</p>
+<pre class="playground"><code class="language-rust">use readio::terminal::{cursor_hide, cursor_show, cursor_to};
+
+fn main() {
+    let _ = cursor_hide();
+
+    let _ =  cursor_to(5, 1);
+    println!("Texto na linha 5");
+
+    let _ = cursor_show();
+}</code></pre>
+<h2 id="8-controlo-de-scroll"><a class="header" href="#8-controlo-de-scroll">8. Controlo de scroll</a></h2>
+<p>O módulo também disponibiliza funções para controlar o deslocamento do conteúdo:</p>
+<ul>
+<li><code>scroll_up()</code></li>
+<li><code>scroll_down()</code></li>
+<li><code>scroll_region()</code></li>
+<li><code>scroll_reset()</code></li>
+</ul>
+<p>Estas funções permitem controlar o comportamento da região de scroll do terminal.</p>
+<h2 id="próximo-capítulo-2"><a class="header" href="#próximo-capítulo-2">Próximo capítulo</a></h2>
+<p>No próximo capítulo, vamos explorar os componentes interactivos do readio: Spinner, ProgressBar, Table, Menu e Key.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="componentes-interactivos"><a class="header" href="#componentes-interactivos">Componentes interactivos</a></h1>
+<p>O readio disponibiliza componentes que ajudam a criar interfaces mais dinâmicas e organizadas directamente no terminal.</p>
+<p>Neste capítulo vamos conhecer:</p>
+<ul>
+<li><code>Spinner</code></li>
+<li><code>ProgressBar</code></li>
+<li><code>Table</code></li>
+<li><code>Menu</code></li>
+<li><code>Key</code></li>
+</ul>
+<h2 id="1-spinner"><a class="header" href="#1-spinner">1. Spinner</a></h2>
+<p>O <code>Spinner</code> apresenta um indicador visual de actividade enquanto uma operação está a decorrer.</p>
+<h3 id="criar-um-spinner"><a class="header" href="#criar-um-spinner">Criar um Spinner</a></h3>
+<pre class="playground"><code class="language-rust">use readio::Spinner;
+
+fn main() -&gt; std::io::Result&lt;()&gt; {
+    let mut spinner = Spinner::new("A processar...");
+
+    spinner.start()?;
+
+    for _ in 0..20 {
+        std::thread::sleep(spinner.interval());
+        spinner.tick()?;
+    }
+
+    spinner.finish("Operação concluída!")?;
+
+    Ok(())
+}</code></pre>
+<h3 id="conjuntos-de-animação"><a class="header" href="#conjuntos-de-animação">Conjuntos de animação</a></h3>
+<p>É possível escolher diferentes conjuntos de caracteres através de <code>SpinnerFrames</code>:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Conjunto</th><th>Descrição</th></tr>
+</thead>
+<tbody>
+<tr><td><code>Ascii</code></td><td>Animação com caracteres ASCII.</td></tr>
+<tr><td><code>Dots</code></td><td>Animação com pontos.</td></tr>
+<tr><td><code>Line</code></td><td>Animação com linhas.</td></tr>
+<tr><td><code>Arrows</code></td><td>Animação com setas.</td></tr>
+<tr><td><code>Braille</code></td><td>Animação com caracteres Braille.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Exemplo:</p>
+<pre class="playground"><code class="language-rust">use readio::{Spinner, SpinnerFrames};
+
+fn main() -&gt; std::io::Result&lt;()&gt; {
+    let mut spinner =
+        Spinner::with_frames("A carregar...", SpinnerFrames::Dots);
+
+    spinner.start()?;
+    spinner.tick()?;
+    spinner.finish("Carregamento concluído!")?;
+
+    Ok(())
+}</code></pre>
+<h3 id="personalizar-a-velocidade"><a class="header" href="#personalizar-a-velocidade">Personalizar a velocidade</a></h3>
+<p>O componente disponibiliza três velocidades predefinidas:</p>
+<ul>
+<li><code>SpinnerSpeed::Slow</code> — 200 milissegundos.</li>
+<li><code>SpinnerSpeed::Normal</code> — 100 milissegundos.</li>
+<li><code>SpinnerSpeed::Fast</code> — 50 milissegundos.</li>
+</ul>
+<p>Também podes definir um intervalo personalizado com <code>set_speed_ms()</code>.</p>
+<pre class="playground"><code class="language-rust">use readio::{Spinner, SpinnerSpeed};
+
+fn main() -&gt; std::io::Result&lt;()&gt; {
+    let mut spinner = Spinner::new("A processar...");
+
+    spinner.set_speed(SpinnerSpeed::Fast);
+    spinner.start()?;
+
+    for _ in 0..10 {
+        std::thread::sleep(spinner.interval());
+        spinner.tick()?;
+    }
+
+    spinner.finish("Concluído!")?;
+
+    Ok(())
+}</code></pre>
+<p><strong>Nota:</strong> o <code>Spinner</code> não cria uma thread em segundo plano. A aplicação deve chamar <code>tick()</code> para avançar a animação.</p>
+<h2 id="2-progressbar"><a class="header" href="#2-progressbar">2. ProgressBar</a></h2>
+<p>O <code>ProgressBar</code> apresenta visualmente o progresso de uma operação.</p>
+<h3 id="criar-uma-barra-de-progresso"><a class="header" href="#criar-uma-barra-de-progresso">Criar uma barra de progresso</a></h3>
+<pre class="playground"><code class="language-rust">use readio::ProgressBar;
+
+fn main() -&gt; std::io::Result&lt;()&gt; {
+    let mut progress = ProgressBar::new(100);
+
+    progress.start()?;
+
+    for _ in 0..10 {
+        std::thread::sleep(std::time::Duration::from_millis(200));
+        progress.inc(10)?;
+    }
+
+    progress.finish("Processo concluído!")?;
+
+    Ok(())
+}</code></pre>
+<h3 id="definir-uma-largura-personalizada"><a class="header" href="#definir-uma-largura-personalizada">Definir uma largura personalizada</a></h3>
+<p>Por padrão, a barra tem 20 caracteres de largura. Podes personalizar esse valor com <code>with_width()</code>.</p>
+<pre class="playground"><code class="language-rust">use readio::ProgressBar;
+
+fn main() -&gt; std::io::Result&lt;()&gt; {
+    let mut progress = ProgressBar::with_width(100, 40);
+
+    progress.start()?;
+    progress.inc(50)?;
+    progress.finish("Concluído!")?;
+
+    Ok(())
+}</code></pre>
+<h3 id="controlar-o-progresso"><a class="header" href="#controlar-o-progresso">Controlar o progresso</a></h3>
+<p>Os principais métodos são:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Método</th><th>Descrição</th></tr>
+</thead>
+<tbody>
+<tr><td><code>start()</code></td><td>Inicia a barra em 0%.</td></tr>
+<tr><td><code>inc(valor)</code></td><td>Incrementa o progresso.</td></tr>
+<tr><td><code>set(valor)</code></td><td>Define o progresso actual.</td></tr>
+<tr><td><code>percentage()</code></td><td>Devolve a percentagem actual.</td></tr>
+<tr><td><code>set_width(valor)</code></td><td>Altera a largura da barra.</td></tr>
+<tr><td><code>width()</code></td><td>Devolve a largura configurada.</td></tr>
+<tr><td><code>finish(mensagem)</code></td><td>Termina a barra e apresenta uma mensagem.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Os valores superiores ao total são limitados automaticamente ao valor máximo.</p>
+<h2 id="3-table"><a class="header" href="#3-table">3. Table</a></h2>
+<p>O <code>Table</code> permite organizar e apresentar informações em tabelas na consola.</p>
+<h3 id="criar-uma-tabela"><a class="header" href="#criar-uma-tabela">Criar uma tabela</a></h3>
+<pre class="playground"><code class="language-rust">use readio::terminal::Table;
+
+fn main() -&gt; std::io::Result&lt;()&gt; {
+    let mut table = Table::new();
+
+    table.add_column("ID");
+    table.add_column("Nome");
+    table.add_column("Nota");
+
+    table.add_row(["1", "João", "15"])?;
+    table.add_row(["2", "Maria", "18"])?;
+    table.add_row(["3", "Pedro", "16"])?;
+
+    table.print()?;
+
+    Ok(())
+}</code></pre>
+<h3 id="alinhamento-das-colunas"><a class="header" href="#alinhamento-das-colunas">Alinhamento das colunas</a></h3>
+<p>O readio disponibiliza três opções através de <code>TableAlignment</code>:</p>
+<ul>
+<li><code>Left</code> — alinhamento à esquerda.</li>
+<li><code>Center</code> — alinhamento ao centro.</li>
+<li><code>Right</code> — alinhamento à direita.</li>
+</ul>
+<p>Exemplo:</p>
+<pre class="playground"><code class="language-rust">use readio::terminal::{Table, TableAlignment};
+
+fn main() -&gt; std::io::Result&lt;()&gt; {
+    let mut table = Table::new();
+
+    table.add_column("Nome");
+    table.add_column("Nota");
+
+    table.add_row(["João", "15"])?;
+    table.add_row(["Maria", "18"])?;
+
+    table.set_alignment(0, TableAlignment::Center)?;
+    table.set_alignment(1, TableAlignment::Right)?;
+
+    table.print()?;
+
+    Ok(())
+}</code></pre>
+<p>Por padrão, as colunas utilizam alinhamento à esquerda. Os valores numéricos são automaticamente alinhados à direita.</p>
+<p><strong>Importante:</strong> cada linha deve conter exactamente o mesmo número de valores que a tabela possui de colunas. Caso contrário, <code>add_row()</code> devolve um erro.</p>
+<h2 id="4-menu"><a class="header" href="#4-menu">4. Menu</a></h2>
+<p>O <code>Menu</code> permite criar menus interactivos navegáveis através do teclado.</p>
+<h3 id="criar-um-menu"><a class="header" href="#criar-um-menu">Criar um menu</a></h3>
+<pre class="playground"><code class="language-rust">use readio::terminal::Menu;
+
+fn main() -&gt; std::io::Result&lt;()&gt; {
+    let mut menu = Menu::new("Menu principal");
+
+    menu.add_item("Iniciar");
+    menu.add_item("Definições");
+    menu.add_item("Sair");
+
+    menu.print()?;
+
+    Ok(())
+}</code></pre>
+<h3 id="navegar-e-seleccionar-opções"><a class="header" href="#navegar-e-seleccionar-opções">Navegar e seleccionar opções</a></h3>
+<p>O método <code>interact()</code> permite navegar pelo menu utilizando as teclas direccionais.</p>
+<pre class="playground"><code class="language-rust">use readio::terminal::Menu;
+
+fn main() -&gt; std::io::Result&lt;()&gt; {
+    let mut menu = Menu::new("Escolhe uma opção:");
+
+    menu.add_item("Iniciar");
+    menu.add_item("Definições");
+    menu.add_item("Sair");
+
+    match menu.interact()? {
+        Some(index) =&gt; {
+            println!("Opção seleccionada: {}", index + 1);
+        }
+        None =&gt; {
+            println!("Menu cancelado.");
+        }
+    }
+
+    Ok(())
+}</code></pre>
+<p>Controlos disponíveis:</p>
+<ul>
+<li><strong>Seta para cima:</strong> opção anterior.</li>
+<li><strong>Seta para baixo:</strong> próxima opção.</li>
+<li><strong>Home:</strong> primeira opção.</li>
+<li><strong>End:</strong> última opção.</li>
+<li><strong>Page Up:</strong> primeira opção.</li>
+<li><strong>Page Down:</strong> última opção.</li>
+<li><strong>Enter:</strong> confirma a selecção.</li>
+<li><strong>Escape:</strong> cancela o menu.</li>
+</ul>
+<p>O método <code>interact()</code> devolve <code>Some(índice)</code> quando uma opção é seleccionada ou <code>None</code> quando o menu é cancelado.</p>
+<h2 id="5-key"><a class="header" href="#5-key">5. Key</a></h2>
+<p>O módulo <code>key</code> permite identificar e interpretar teclas pressionadas no terminal.</p>
+<h3 id="tipos-de-teclas"><a class="header" href="#tipos-de-teclas">Tipos de teclas</a></h3>
+<p>A enumeração <code>Key</code> representa os seguintes eventos:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Variante</th><th>Descrição</th></tr>
+</thead>
+<tbody>
+<tr><td><code>Up</code></td><td>Seta para cima.</td></tr>
+<tr><td><code>Down</code></td><td>Seta para baixo.</td></tr>
+<tr><td><code>Left</code></td><td>Seta para a esquerda.</td></tr>
+<tr><td><code>Right</code></td><td>Seta para a direita.</td></tr>
+<tr><td><code>Home</code></td><td>Tecla Home.</td></tr>
+<tr><td><code>End</code></td><td>Tecla End.</td></tr>
+<tr><td><code>PageUp</code></td><td>Tecla Page Up.</td></tr>
+<tr><td><code>PageDown</code></td><td>Tecla Page Down.</td></tr>
+<tr><td><code>Enter</code></td><td>Tecla Enter.</td></tr>
+<tr><td><code>Escape</code></td><td>Tecla Escape.</td></tr>
+<tr><td><code>Other(char)</code></td><td>Outro carácter.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="ler-uma-tecla"><a class="header" href="#ler-uma-tecla">Ler uma tecla</a></h3>
+<p>A função <code>read_key()</code> aguarda uma tecla e devolve o respectivo valor.</p>
+<pre class="playground"><code class="language-rust">use readio::terminal::{Key, read_key};
+
+fn main() -&gt; std::io::Result&lt;()&gt; {
+    println!("Pressiona uma tecla:");
+
+    match read_key()? {
+        Key::Up =&gt; println!("Seta para cima"),
+        Key::Down =&gt; println!("Seta para baixo"),
+        Key::Enter =&gt; println!("Enter pressionado"),
+        Key::Escape =&gt; println!("Escape pressionado"),
+        Key::Other(character) =&gt; {
+            println!("Carácter: {character}");
+        }
+        _ =&gt; println!("Outra tecla pressionada"),
+    }
+
+    Ok(())
+}</code></pre>
+<h3 id="interpretar-sequências-de-teclas"><a class="header" href="#interpretar-sequências-de-teclas">Interpretar sequências de teclas</a></h3>
+<p>A função <code>parse_key()</code> permite interpretar sequências de caracteres ANSI e convertê-las em valores da enumeração <code>Key</code>.</p>
+<pre class="playground"><code class="language-rust">use readio::terminal::{Key, parse_key};
+
+fn main() -&gt; std::io::Result&lt;()&gt; {
+    let key = parse_key("\x1B[A")?;
+
+    if key == Key::Up {
+        println!("Seta para cima identificada!");
+    }
+
+    Ok(())
+}</code></pre>
+<h2 id="6-resumo-dos-componentes"><a class="header" href="#6-resumo-dos-componentes">6. Resumo dos componentes</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Componente</th><th>Finalidade</th></tr>
+</thead>
+<tbody>
+<tr><td><code>Spinner</code></td><td>Indicador visual de actividade.</td></tr>
+<tr><td><code>ProgressBar</code></td><td>Acompanhamento do progresso.</td></tr>
+<tr><td><code>Table</code></td><td>Organização de dados em tabelas.</td></tr>
+<tr><td><code>Menu</code></td><td>Navegação interactiva por opções.</td></tr>
+<tr><td><code>Key</code></td><td>Identificação e leitura de teclas.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="próximo-capítulo-3"><a class="header" href="#próximo-capítulo-3">Próximo capítulo</a></h2>
+<p>No próximo capítulo, vamos apresentar exemplos práticos que combinam diferentes funcionalidades do readio para construir aplicações de linha de comandos.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="exemplos-práticos"><a class="header" href="#exemplos-práticos">Exemplos práticos</a></h1>
+<p>Neste capítulo vamos combinar diferentes funcionalidades do readio para construir pequenos programas de consola.</p>
+<h2 id="1-formulário-de-registo"><a class="header" href="#1-formulário-de-registo">1. Formulário de registo</a></h2>
+<p>Este exemplo utiliza <code>prompt()</code>, <code>input_int()</code> e <code>confirm()</code> para recolher e validar informações.</p>
+<pre class="playground"><code class="language-rust">use readio::{confirm, input_int, prompt};
+
+fn main() -&gt; std::io::Result&lt;()&gt; {
+    println!("=== Registo de utilizador ===");
+
+    let nome = prompt("Nome: ")?;
+    let idade = input_int("Idade: ")?;
+
+    let confirmar = confirm("Confirmar registo? ")?;
+
+    if confirmar {
+        println!("\nRegisto concluído!");
+        println!("Nome: {nome}");
+        println!("Idade: {idade}");
+    } else {
+        println!("\nRegisto cancelado.");
+    }
+
+    Ok(())
+}</code></pre>
+<h2 id="2-calculadora-simples"><a class="header" href="#2-calculadora-simples">2. Calculadora simples</a></h2>
+<p>Este exemplo utiliza <code>input_float()</code> para receber números decimais e realizar operações matemáticas.</p>
+<pre class="playground"><code class="language-rust">use readio::input_float;
+
+fn main() -&gt; std::io::Result&lt;()&gt; {
+    println!("=== Calculadora ===");
+
+    let numero1 = input_float("Primeiro número: ")?;
+    let numero2 = input_float("Segundo número: ")?;
+
+    println!("\nSoma: {}", numero1 + numero2);
+    println!("Subtracção: {}", numero1 - numero2);
+    println!("Multiplicação: {}", numero1 * numero2);
+
+    if numero2 != 0.0 {
+        println!("Divisão: {}", numero1 / numero2);
+    } else {
+        println!("Não é possível dividir por zero.");
+    }
+
+    Ok(())
+}</code></pre>
+<h2 id="3-mensagens-coloridas"><a class="header" href="#3-mensagens-coloridas">3. Mensagens coloridas</a></h2>
+<p>Utiliza as funções de formatação para apresentar mensagens com diferentes estilos.</p>
+<pre class="playground"><code class="language-rust">use readio::terminal::{error, info, success, warning};
+
+fn main() {
+    println!("{}", success("Operação realizada com sucesso!"));
+    println!("{}", error("Ocorreu um erro."));
+    println!("{}", warning("Atenção: verifica os dados."));
+    println!("{}", info("Sistema iniciado."));
+}</code></pre>
+<h2 id="4-apresentar-dados-numa-tabela"><a class="header" href="#4-apresentar-dados-numa-tabela">4. Apresentar dados numa tabela</a></h2>
+<p>O componente <code>Table</code> permite organizar informações em linhas e colunas.</p>
+<pre class="playground"><code class="language-rust">use readio::terminal::Table;
+
+fn main() -&gt; std::io::Result&lt;()&gt; {
+    let mut tabela = Table::new();
+
+    tabela.add_column("ID");
+    tabela.add_column("Nome");
+    tabela.add_column("Curso");
+
+    tabela.add_row(["1", "Ana", "Informática"])?;
+    tabela.add_row(["2", "Pedro", "Gestão"])?;
+    tabela.add_row(["3", "Maria", "Informática"])?;
+
+    tabela.print()?;
+
+    Ok(())
+}</code></pre>
+<h2 id="5-indicador-de-progresso"><a class="header" href="#5-indicador-de-progresso">5. Indicador de progresso</a></h2>
+<p>O <code>ProgressBar</code> permite acompanhar visualmente uma tarefa.</p>
+<pre class="playground"><code class="language-rust">use readio::ProgressBar;
+use std::{thread, time::Duration};
+
+fn main() -&gt; std::io::Result&lt;()&gt; {
+    let mut barra = ProgressBar::new(100);
+
+    barra.start()?;
+
+    for _ in 0..10 {
+        thread::sleep(Duration::from_millis(200));
+        barra.inc(10)?;
+    }
+
+    barra.finish("Tarefa concluída!")?;
+
+    Ok(())
+}</code></pre>
+<h2 id="6-boas-práticas"><a class="header" href="#6-boas-práticas">6. Boas práticas</a></h2>
+<p>Ao desenvolver aplicações com readio, considera as seguintes recomendações:</p>
+<ul>
+<li>Utiliza <code>?</code> para propagar erros de entrada e saída.</li>
+<li>Escolhe a função de entrada adequada ao tipo de dado esperado.</li>
+<li>Aproveita as funções de validação para evitar código repetitivo.</li>
+<li>Utiliza mensagens claras para orientar o utilizador.</li>
+<li>Prefere <code>Spinner</code> e <code>ProgressBar</code> para indicar operações demoradas.</li>
+<li>Utiliza <code>Table</code> para apresentar dados organizados.</li>
+<li>Considera a compatibilidade do terminal com sequências ANSI e caracteres Unicode.</li>
+</ul>
+<h2 id="próximo-capítulo-4"><a class="header" href="#próximo-capítulo-4">Próximo capítulo</a></h2>
+<p>No próximo capítulo vamos apresentar a referência da API, com os módulos, funções, tipos e componentes disponibilizados pela biblioteca.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="referência-da-api"><a class="header" href="#referência-da-api">Referência da API</a></h1>
+<p>Esta página apresenta uma visão geral da API pública do <strong>readio 0.2.1</strong>.</p>
+<p>A biblioteca está organizada em dois módulos principais:</p>
+<ul>
+<li><code>input</code> — leitura e validação de dados.</li>
+<li><code>terminal</code> — formatação, controlo do terminal e componentes interactivos.</li>
+</ul>
+<h2 id="1-módulo-input"><a class="header" href="#1-módulo-input">1. Módulo input</a></h2>
+<p>O módulo <code>input</code> disponibiliza funções para receber e converter dados introduzidos pelo utilizador.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Função</th><th>Tipo de retorno</th><th>Descrição</th></tr>
+</thead>
+<tbody>
+<tr><td><code>input()</code></td><td><code>io::Result&lt;String&gt;</code></td><td>Lê uma linha de texto.</td></tr>
+<tr><td><code>prompt(mensagem)</code></td><td><code>io::Result&lt;String&gt;</code></td><td>Apresenta uma mensagem e lê texto.</td></tr>
+<tr><td><code>input_int(mensagem)</code></td><td><code>io::Result&lt;i64&gt;</code></td><td>Lê um número inteiro.</td></tr>
+<tr><td><code>input_float(mensagem)</code></td><td><code>io::Result&lt;f64&gt;</code></td><td>Lê um número decimal finito.</td></tr>
+<tr><td><code>input_parse&lt;T&gt;(mensagem)</code></td><td><code>io::Result&lt;T&gt;</code></td><td>Converte a entrada para um tipo específico.</td></tr>
+<tr><td><code>confirm(mensagem)</code></td><td><code>io::Result&lt;bool&gt;</code></td><td>Solicita uma confirmação.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="importar-as-funções"><a class="header" href="#importar-as-funções">Importar as funções</a></h3>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>use readio::{
+    confirm,
+    input,
+    input_float,
+    input_int,
+    input_parse,
+    prompt,
+};
+<span class="boring">}</span></code></pre>
+<h2 id="2-módulo-terminal"><a class="header" href="#2-módulo-terminal">2. Módulo terminal</a></h2>
+<p>O módulo <code>terminal</code> reúne funcionalidades de formatação, controlo do cursor, limpeza do ecrã e componentes interactivos.</p>
+<h3 id="21-cores"><a class="header" href="#21-cores">2.1. Cores</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Função</th><th>Descrição</th></tr>
+</thead>
+<tbody>
+<tr><td><code>red()</code></td><td>Texto vermelho.</td></tr>
+<tr><td><code>green()</code></td><td>Texto verde.</td></tr>
+<tr><td><code>yellow()</code></td><td>Texto amarelo.</td></tr>
+<tr><td><code>blue()</code></td><td>Texto azul.</td></tr>
+<tr><td><code>cyan()</code></td><td>Texto ciano.</td></tr>
+<tr><td><code>magenta()</code></td><td>Texto magenta.</td></tr>
+<tr><td><code>white()</code></td><td>Texto branco.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="22-estilos"><a class="header" href="#22-estilos">2.2. Estilos</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Função</th><th>Descrição</th></tr>
+</thead>
+<tbody>
+<tr><td><code>bold()</code></td><td>Negrito.</td></tr>
+<tr><td><code>dim()</code></td><td>Texto atenuado.</td></tr>
+<tr><td><code>italic()</code></td><td>Itálico.</td></tr>
+<tr><td><code>underline()</code></td><td>Sublinhado.</td></tr>
+<tr><td><code>reverse()</code></td><td>Inversão de cores.</td></tr>
+<tr><td><code>strikethrough()</code></td><td>Texto riscado.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="23-mensagens-de-estado"><a class="header" href="#23-mensagens-de-estado">2.3. Mensagens de estado</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Função</th><th>Descrição</th></tr>
+</thead>
+<tbody>
+<tr><td><code>success()</code></td><td>Mensagem de sucesso.</td></tr>
+<tr><td><code>error()</code></td><td>Mensagem de erro.</td></tr>
+<tr><td><code>warning()</code></td><td>Mensagem de aviso.</td></tr>
+<tr><td><code>info()</code></td><td>Mensagem informativa.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="24-controlo-do-terminal"><a class="header" href="#24-controlo-do-terminal">2.4. Controlo do terminal</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Função</th><th>Descrição</th></tr>
+</thead>
+<tbody>
+<tr><td><code>init_terminal()</code></td><td>Inicializa o suporte do terminal.</td></tr>
+<tr><td><code>clear()</code></td><td>Limpa o ecrã.</td></tr>
+<tr><td><code>clear_line()</code></td><td>Limpa a linha actual.</td></tr>
+<tr><td><code>clear_line_from_cursor()</code></td><td>Limpa a partir do cursor até ao fim da linha.</td></tr>
+<tr><td><code>clear_line_to_cursor()</code></td><td>Limpa desde o início da linha até ao cursor.</td></tr>
+<tr><td><code>clear_screen_from_cursor()</code></td><td>Limpa desde o cursor até ao fim do ecrã.</td></tr>
+<tr><td><code>clear_screen_to_cursor()</code></td><td>Limpa desde o início do ecrã até ao cursor.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="25-controlo-do-cursor"><a class="header" href="#25-controlo-do-cursor">2.5. Controlo do cursor</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Função</th><th>Descrição</th></tr>
+</thead>
+<tbody>
+<tr><td><code>cursor_home()</code></td><td>Posiciona o cursor no início.</td></tr>
+<tr><td><code>cursor_to(row, column)</code></td><td>Posiciona o cursor numa coordenada.</td></tr>
+<tr><td><code>cursor_up()</code></td><td>Move o cursor para cima.</td></tr>
+<tr><td><code>cursor_down()</code></td><td>Move o cursor para baixo.</td></tr>
+<tr><td><code>cursor_left()</code></td><td>Move o cursor para a esquerda.</td></tr>
+<tr><td><code>cursor_right()</code></td><td>Move o cursor para a direita.</td></tr>
+<tr><td><code>cursor_hide()</code></td><td>Oculta o cursor.</td></tr>
+<tr><td><code>cursor_show()</code></td><td>Mostra o cursor.</td></tr>
+<tr><td><code>cursor_blink()</code></td><td>Controla o piscar do cursor.</td></tr>
+<tr><td><code>cursor_save()</code></td><td>Guarda a posição do cursor.</td></tr>
+<tr><td><code>cursor_restore()</code></td><td>Recupera a posição guardada.</td></tr>
+<tr><td><code>cursor_reset()</code></td><td>Reinicia o estado do cursor.</td></tr>
+<tr><td><code>cursor_position()</code></td><td>Consulta a posição actual do cursor.</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Nota:</strong> <code>cursor_to()</code> utiliza coordenadas baseadas em 1.</p>
+<h3 id="26-controlo-de-scroll"><a class="header" href="#26-controlo-de-scroll">2.6. Controlo de scroll</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Função</th><th>Descrição</th></tr>
+</thead>
+<tbody>
+<tr><td><code>scroll_up()</code></td><td>Desloca o conteúdo para cima.</td></tr>
+<tr><td><code>scroll_down()</code></td><td>Desloca o conteúdo para baixo.</td></tr>
+<tr><td><code>scroll_region()</code></td><td>Define uma região de scroll.</td></tr>
+<tr><td><code>scroll_reset()</code></td><td>Reinicia a região de scroll.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="3-tipos-e-componentes"><a class="header" href="#3-tipos-e-componentes">3. Tipos e componentes</a></h2>
+<p>Os seguintes tipos estão disponíveis no módulo <code>terminal</code>:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Tipo</th><th>Descrição</th></tr>
+</thead>
+<tbody>
+<tr><td><code>StyledText</code></td><td>Texto com formatação ANSI.</td></tr>
+<tr><td><code>Spinner</code></td><td>Indicador de actividade.</td></tr>
+<tr><td><code>SpinnerFrames</code></td><td>Conjuntos de animação do Spinner.</td></tr>
+<tr><td><code>SpinnerSpeed</code></td><td>Velocidades predefinidas do Spinner.</td></tr>
+<tr><td><code>ProgressBar</code></td><td>Barra de progresso.</td></tr>
+<tr><td><code>Table</code></td><td>Tabela para apresentação de dados.</td></tr>
+<tr><td><code>TableAlignment</code></td><td>Opções de alinhamento das colunas.</td></tr>
+<tr><td><code>Menu</code></td><td>Menu interactivo.</td></tr>
+<tr><td><code>Key</code></td><td>Representação de teclas.</td></tr>
+</tbody>
+</table>
+</div>
+<p>A função <code>read_key()</code> permite ler uma tecla pressionada no terminal.</p>
+<h3 id="importar-os-componentes"><a class="header" href="#importar-os-componentes">Importar os componentes</a></h3>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>use readio::{
+    ProgressBar,
+    Spinner,
+    SpinnerFrames,
+    SpinnerSpeed,
+    StyledText,
+};
+
+use readio::terminal::{
+    Key,
+    Menu,
+    Table,
+    TableAlignment,
+    read_key,
+};
+<span class="boring">}</span></code></pre>
+<h2 id="4-estrutura-dos-módulos"><a class="header" href="#4-estrutura-dos-módulos">4. Estrutura dos módulos</a></h2>
+<p>A organização geral da API é a seguinte:</p>
+<pre><code class="language-text">readio
+│
+├── input
+│   ├── input
+│   ├── prompt
+│   ├── input_int
+│   ├── input_float
+│   ├── input_parse
+│   └── confirm
+│
+└── terminal
+    ├── styled_text
+    ├── spinner
+    ├── progress_bar
+    ├── table
+    ├── menu
+    ├── key
+    ├── key_windows
+    ├── key_linux
+    └── key_macos
+</code></pre>
+<p>A estrutura apresenta os principais módulos e componentes da biblioteca.</p>
+<h2 id="5-importação-da-api"><a class="header" href="#5-importação-da-api">5. Importação da API</a></h2>
+<p>Podes importar as funções reexportadas directamente da raiz do crate:</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>use readio::{
+    confirm,
+    input,
+    input_float,
+    input_int,
+    input_parse,
+    prompt,
+    ProgressBar,
+    Spinner,
+    SpinnerFrames,
+    SpinnerSpeed,
+    StyledText,
+};
+<span class="boring">}</span></code></pre>
+<p>Para os componentes disponíveis através do módulo <code>terminal</code>, utiliza:</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>use readio::terminal::{
+    Key,
+    Menu,
+    Table,
+    TableAlignment,
+    read_key,
+};
+<span class="boring">}</span></code></pre>
+<h2 id="6-informações-do-projecto"><a class="header" href="#6-informações-do-projecto">6. Informações do projecto</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Propriedade</th><th>Valor</th></tr>
+</thead>
+<tbody>
+<tr><td>Nome</td><td><code>readio</code></td></tr>
+<tr><td>Versão documentada</td><td><code>0.2.1</code></td></tr>
+<tr><td>Linguagem</td><td>Rust</td></tr>
+<tr><td>Edition</td><td><code>2024</code></td></tr>
+<tr><td>Licença</td><td>MIT</td></tr>
+<tr><td>Dependências externas</td><td>Nenhuma</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="recursos-oficiais"><a class="header" href="#recursos-oficiais">Recursos oficiais</a></h3>
+<ul>
+<li><a href="https://github.com/fabriciomichael/readio">Repositório GitHub</a></li>
+<li><a href="https://crates.io/crates/readio">readio no crates.io</a></li>
+<li><a href="https://doc.rust-lang.org/">Documentação do Rust</a></li>
+</ul>
+<hr>
+<p><strong>readio — Terminal I/O simples, leve e multiplataforma para Rust.</strong></p>
 
                     </main>
 
