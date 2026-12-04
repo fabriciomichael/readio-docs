@@ -23,6 +23,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const translations = {
         pt: {
+            seo_title: "readio — Biblioteca Rust para Terminal I/O",
+            seo_description: "Biblioteca Rust leve para ler, validar e processar entradas do utilizador no terminal. Simplifica a entrada de dados com funções práticas e componentes de terminal.",
             nav_features: "Funcionalidades",
             nav_installation: "Instalação",
             nav_examples: "Exemplos",
@@ -83,6 +85,9 @@ document.addEventListener("DOMContentLoaded", () => {
         },
 
         en: {
+            seo_title: "readio — Rust Terminal I/O Library",
+            seo_description:
+                "A lightweight Rust library for reading, validating and processing user input in the terminal. Simplify console input with practical functions and terminal components.",
             nav_features: "Features",
             nav_installation: "Installation",
             nav_examples: "Examples",
@@ -147,21 +152,23 @@ document.addEventListener("DOMContentLoaded", () => {
     // Language management
     // ========================================
 
-    function getSavedLanguage() {
-        try {
-            const saved = localStorage.getItem("readio-language");
-            return saved === "en" ? "en" : "pt";
-        } catch {
-            return "pt";
-        }
-    }
-
-    let currentLanguage = getSavedLanguage();
+    let currentLanguage = window.location.pathname.includes("/en/") ? "en" : "pt";
 
     function updateLanguage(language) {
         currentLanguage = language;
 
         document.documentElement.lang = language;
+
+        document.title = translations[language].seo_title;
+
+        const description = document.querySelector('meta[name="description"]');
+
+        if (description) {
+            description.setAttribute(
+                "content",
+                translations[language].seo_description
+            );
+        }
 
         document.querySelectorAll("[data-i18n]").forEach((element) => {
             const key = element.dataset.i18n;
@@ -175,7 +182,7 @@ document.addEventListener("DOMContentLoaded", () => {
         document.querySelectorAll("[data-doc-link]").forEach((link) => {
             link.setAttribute(
                 "href",
-                language === "pt" ? "docs/pt/book/" : "docs/en/book/"
+                language === "pt" ? "docs/pt/book/" : "../docs/en/book/"
             );
         });
 
@@ -190,8 +197,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (languageButton) {
         languageButton.addEventListener("click", () => {
-            const nextLanguage = currentLanguage === "pt" ? "en" : "pt";
-            updateLanguage(nextLanguage);
+            const nextUrl = currentLanguage === "pt"
+                ? "en/"
+                : "../";
+
+            window.location.href = nextUrl;
         });
     }
 

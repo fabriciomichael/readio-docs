@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="A lightweight Rust library for reading, validating and processing user input in the terminal. Simplify console input with practical functions and terminal components.">
+
+    <meta name="theme-color" content="#0b1220">
+
+    <title>readio — Rust Terminal I/O Library</title>
+
+    <link rel="canonical" href="https://fabriciomichael.github.io/readio-docs/en/">
+
+    <link rel="alternate" hreflang="pt"
+        href="https://fabriciomichael.github.io/readio-docs/">
+
+    <link rel="alternate" hreflang="en"
+        href="https://fabriciomichael.github.io/readio-docs/en/">
+
+    <link rel="alternate" hreflang="x-default"
+        href="https://fabriciomichael.github.io/readio-docs/">
+
+    <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar container">
+            
+            <a href="#" class="logo" aria-label="readio homepage">
+                <img src="../assets/images/favicon.svg" alt="readio logo" class="logo-icon">
+                <span>readio<span class="logo-dot">.</span></span>
+            </a>
+
+            <button class="menu-toggle"
+                    id="menu-toggle"
+                    aria-label="Open navigation"
+                    aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-links" id="nav-links">
+                <a href="#features" data-i18n="nav_features">Funcionalidades</a>
+                <a href="#installation" data-i18n="nav_installation">Instalação</a>
+                <a href="#examples" data-i18n="nav_examples">Exemplos</a>
+                <a href="../docs/en/book/" data-doc-link data-i18n="nav_docs">Documentação</a>
+
+                <div class="nav-actions">
+                    <button class="language-toggle" id="language-toggle"
+                            aria-label="Change language">
+                        PT
+                    </button>
+
+                    <button class="theme-toggle" id="theme-toggle"
+                            aria-label="Toggle theme">
+                        <span id="theme-icon">☾</span>
+                    </button>
+
+                    <a href="https://github.com/fabriciomichael/readio"
+                       class="github-link"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        GitHub ↗
+                    </a>
+                </div>
+            </div>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-glow"></div>
+
+            <div class="container hero-content">
+
+                <div class="hero-badge">
+                    <span class="status-dot"></span>
+                    <span data-i18n="hero_badge">Biblioteca Rust · Open Source</span>
+                </div>
+
+                <h1>
+                    <span data-i18n="hero_title_1">Simplifica a entrada.</span>
+                    <br>
+                    <span class="gradient-text"
+                          data-i18n="hero_title_2">Controla o terminal.</span>
+                </h1>
+
+                <p class="hero-description"
+                   data-i18n="hero_description">
+                    Uma biblioteca Rust leve e prática para ler, validar e
+                    apresentar dados no terminal. Menos código repetitivo,
+                    mais produtividade.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#installation" class="btn btn-primary"
+                       data-i18n="hero_cta">
+                        Começar agora →
+                    </a>
+
+                    <a href="../docs/en/book/" class="btn btn-secondary"
+                       data-doc-link
+                       data-i18n="hero_docs">
+                        Consultar documentação
+                    </a>
+                </div>
+
+                <div class="hero-meta">
+                    <span>Rust</span>
+                    <span>MIT License</span>
+                    <span>readio v0.2.1</span>
+                </div>
+
+                <!-- Terminal preview -->
+                <div class="terminal-window">
+
+                    <div class="terminal-header">
+                        <div class="terminal-dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+
+                        <span>readio — terminal</span>
+                    </div>
+
+                    <div class="terminal-body">
+                        <p class="terminal-muted">
+                            $ cargo run
+                        </p>
+
+                        <p>
+                            <span class="terminal-blue">?</span>
+                            Qual é o teu nome?
+                            <span class="terminal-green">Fabrício</span>
+                        </p>
+
+                        <p>
+                            <span class="terminal-blue">?</span>
+                            Qual é a tua idade?
+                            <span class="terminal-green">22</span>
+                        </p>
+
+                        <p class="terminal-success">
+                            ✓ Dados recebidos com sucesso!
+                        </p>
+
+                        <p class="terminal-muted">
+                            $ <span class="terminal-cursor">_</span>
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="section features-section" id="features">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow" data-i18n="features_eyebrow">
+                        FUNCIONALIDADES
+                    </span>
+
+                    <h2 data-i18n="features_title">
+                        Tudo o que precisas no terminal.
+                    </h2>
+
+                    <p data-i18n="features_description">
+                        Ferramentas simples para construir aplicações
+                        de linha de comandos melhores.
+                    </p>
+                </div>
+
+                <div class="features-grid">
+
+                    <article class="feature-card">
+                        <div class="feature-icon">⌨</div>
+                        <h3 data-i18n="feature_input_title">
+                            Entrada de dados
+                        </h3>
+                        <p data-i18n="feature_input_description">
+                            Lê texto, números inteiros, valores decimais
+                            e tipos personalizados.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">✓</div>
+                        <h3 data-i18n="feature_validation_title">
+                            Validação
+                        </h3>
+                        <p data-i18n="feature_validation_description">
+                            Valida entradas e solicita novamente
+                            quando os dados não são válidos.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">🎨</div>
+                        <h3 data-i18n="feature_styles_title">
+                            Cores e estilos
+                        </h3>
+                        <p data-i18n="feature_styles_description">
+                            Apresenta mensagens com cores, estilos
+                            e indicadores visuais ANSI.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">⏳</div>
+                        <h3 data-i18n="feature_spinner_title">
+                            Spinner e progresso
+                        </h3>
+                        <p data-i18n="feature_spinner_description">
+                            Mostra indicadores de carregamento
+                            e barras de progresso.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">▦</div>
+                        <h3 data-i18n="feature_table_title">
+                            Tabelas
+                        </h3>
+                        <p data-i18n="feature_table_description">
+                            Organiza dados em tabelas com
+                            alinhamento de colunas.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">☷</div>
+                        <h3 data-i18n="feature_menu_title">
+                            Menus e teclado
+                        </h3>
+                        <p data-i18n="feature_menu_description">
+                            Cria menus interativos e captura
+                            teclas como setas, Enter e Escape.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Installation -->
+        <section class="section installation-section" id="installation">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow" data-i18n="install_eyebrow">
+                        INSTALAÇÃO
+                    </span>
+
+                    <h2 data-i18n="install_title">
+                        Começa em poucos segundos.
+                    </h2>
+
+                    <p data-i18n="install_description">
+                        Adiciona o readio ao teu projeto Rust
+                        e começa a desenvolver.
+                    </p>
+                </div>
+
+                
+
+                <div class="code-card">
+                    <div class="code-header">
+                        <span>Cargo.toml</span>
+                        <button class="copy-button"
+                                data-copy="readio = &quot;0.2.1&quot;"
+                                data-i18n="copy">
+                            Copiar
+                        </button>
+                    </div>
+
+                    <pre><code>[dependencies]
+readio = "0.2.1"</code></pre>
+                </div>
+
+
+                <p class="install-note">
+                    <span data-i18n="install_note">
+                        Ou consulta o pacote diretamente no
+                    </span>
+                    <a href="https://crates.io/crates/readio"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        crates.io ↗
+                    </a>
+                </p>
+
+            </div>
+        </section>
+
+        <!-- Examples -->
+        <section class="section examples-section" id="examples">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow" data-i18n="examples_eyebrow">
+                        EXEMPLOS
+                    </span>
+
+                    <h2 data-i18n="examples_title">
+                        Código simples. Resultados claros.
+                    </h2>
+
+                    <p data-i18n="examples_description">
+                        Uma API intuitiva para as tarefas
+                        mais comuns de entrada e saída.
+                    </p>
+                </div>
+
+
+                <div class="code-card">
+                    <div class="code-header">
+                        <span>main.rs</span>
+
+                        <button class="copy-button"
+                                data-copy="use readio::{input_int, prompt, success};&#10;&#10;fn main() -&gt; std::io::Result&lt;()&gt; {&#10;    let name = prompt(&quot;Nome: &quot;)?;&#10;    let age = input_int(&quot;Idade: &quot;)?;&#10;&#10;    println!(&quot;{}&quot;, success(&amp;format!(&quot;Olá, {}! Tens {} anos.&quot;, name, age)));&#10;    Ok(())&#10;}"
+                                data-i18n="copy">
+                            Copiar
+                        </button>
+                    </div>
+
+                    <pre><code><span class="code-purple">use</span> readio::{input_int, prompt, success};
+
+                <span class="code-purple">fn</span> main() -&gt; std::io::Result&lt;()&gt; {
+                    <span class="code-purple">let</span> name = prompt(<span class="code-green">"Nome: "</span>)?;
+                    <span class="code-purple">let</span> age = input_int(<span class="code-green">"Idade: "</span>)?;
+
+                    println!(
+                        <span class="code-green">"{}"</span>,
+                        success(&amp;format!(
+                            <span class="code-green">"Olá, {}! Tens {} anos."</span>,
+                            name,
+                            age
+                        ))
+                    );
+
+                    Ok(())
+                }</code></pre>
+                </div>
+
+
+                <div class="examples-footer">
+                    <a href="../docs/en/book/" class="text-link"
+                       data-doc-link
+                       data-i18n="examples_link">
+                        Explorar todos os exemplos →
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Project -->
+        <section class="section project-section">
+            <div class="container project-content">
+
+                <span class="eyebrow" data-i18n="project_eyebrow">
+                    OPEN SOURCE
+                </span>
+
+                <h2 data-i18n="project_title">
+                    Construído para a comunidade Rust.
+                </h2>
+
+                <p data-i18n="project_description">
+                    O readio é um projeto de código aberto.
+                    Consulta o código, acompanha o desenvolvimento
+                    e contribui para a sua evolução.
+                </p>
+
+                <div class="project-buttons">
+                    <a href="https://github.com/fabriciomichael/readio"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn btn-primary">
+                        GitHub ↗
+                    </a>
+
+                    <a href="https://crates.io/crates/readio"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn btn-secondary">
+                        crates.io ↗
+                    </a>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+
+            <a href="#" class="logo">
+                <span class="logo-icon">r</span>
+                <span>readio<span class="logo-dot">.</span></span>
+            </a>
+
+            <p data-i18n="footer_text">
+                Feito com Rust e dedicação à comunidade.
+            </p>
+
+            <span class="footer-copyright">
+                © <span id="current-year"></span> readio
+            </span>
+
+        </div>
+    </footer>
+
+    <script src="../assets/js/main.js"></script>
+
+</body>
+</html>
