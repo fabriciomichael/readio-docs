@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+    <!-- Official website -->
+    <url>
+        <loc>https://fabriciomichael.github.io/readio-docs/</loc>
+    </url>
+
+    <!-- Portuguese documentation -->
+    <url>
+        <loc>https://fabriciomichael.github.io/readio-docs/docs/pt/book/</loc>
+    </url>
+    <url>
+        <loc>https://fabriciomichael.github.io/readio-docs/docs/pt/book/introduction.html</loc>
+    </url>
+    <url>
+        <loc>https://fabriciomichael.github.io/readio-docs/docs/pt/book/installation.html</loc>
+    </url>
+    <url>
+        <loc>https://fabriciomichael.github.io/readio-docs/docs/pt/book/getting_started.html</loc>
+    </url>
+    <url>
+        <loc>https://fabriciomichael.github.io/readio-docs/docs/pt/book/input.html</loc>
+    </url>
+    <url>
+        <loc>https://fabriciomichael.github.io/readio-docs/docs/pt/book/terminal.html</loc>
+    </url>
+    <url>
+        <loc>https://fabriciomichael.github.io/readio-docs/docs/pt/book/components.html</loc>
+    </url>
+    <url>
+        <loc>https://fabriciomichael.github.io/readio-docs/docs/pt/book/examples.html</loc>
+    </url>
+    <url>
+        <loc>https://fabriciomichael.github.io/readio-docs/docs/pt/book/api_reference.html</loc>
+    </url>
+
+    <!-- English documentation -->
+    <url>
+        <loc>https://fabriciomichael.github.io/readio-docs/docs/en/book/</loc>
+    </url>
+    <url>
+        <loc>https://fabriciomichael.github.io/readio-docs/docs/en/book/introduction.html</loc>
+    </url>
+    <url>
+        <loc>https://fabriciomichael.github.io/readio-docs/docs/en/book/installation.html</loc>
+    </url>
+    <url>
+        <loc>https://fabriciomichael.github.io/readio-docs/docs/en/book/getting_started.html</loc>
+    </url>
+    <url>
+        <loc>https://fabriciomichael.github.io/readio-docs/docs/en/book/input.html</loc>
+    </url>
+    <url>
+        <loc>https://fabriciomichael.github.io/readio-docs/docs/en/book/terminal.html</loc>
+    </url>
+    <url>
+        <loc>https://fabriciomichael.github.io/readio-docs/docs/en/book/components.html</loc>
+    </url>
+    <url>
+        <loc>https://fabriciomichael.github.io/readio-docs/docs/en/book/examples.html</loc>
+    </url>
+    <url>
+        <loc>https://fabriciomichael.github.io/readio-docs/docs/en/book/api_reference.html</loc>
+    </url>
+
+</urlset>
