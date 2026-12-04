@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="89" height="91" viewBox="0 0 89 91"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Ícone de terminal</title>
+  <desc id="desc">Ícone escuro de terminal com moldura azul luminosa e símbolo de prompt branco com cursor azul.</desc>
+
+  <defs>
+    <filter id="frame-glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="1.25" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="cursor-glow" x="-50%" y="-100%" width="200%" height="300%">
+      <feGaussianBlur stdDeviation="1.15" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Fundo exterior escuro da imagem original -->
+  <rect width="89" height="91" fill="#080C10"/>
+
+  <!-- Painel e moldura arredondada -->
+  <rect x="3.6" y="5.2" width="80.8" height="80.2" rx="14.5"
+        fill="#11191F" stroke="#159FE8" stroke-width="1.65"
+        filter="url(#frame-glow)"/>
+
+  <!-- Símbolo de prompt: traço branco espesso e extremidades arredondadas -->
+  <path d="M21.1 26.7 L45.8 45.0 L21.1 63.7"
+        fill="none" stroke="#F1F4F7" stroke-width="7.4"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Cursor azul, com extremidades arredondadas e brilho subtil -->
+  <!-- Sublinhado azul: o carácter “_” do prompt original -->
+  <path d="M49.6 60.1 H65.6"
+        fill="none" stroke="#159FE8" stroke-width="5.0"
+        stroke-linecap="round" filter="url(#cursor-glow)"/>
+</svg>

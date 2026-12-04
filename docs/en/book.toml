@@ -1,0 +1,12 @@
+[book]
+title = "readio — English Documentation"
+authors = ["Fabricio Michael"]
+language = "en"
+src = "src"
+
+[build]
+build-dir = "book"
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"

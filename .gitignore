@@ -1,0 +1,11 @@
+# mdBook generated documentation
+docs/pt/book/
+docs/en/book/
+
+# Temporary files
+*.tmp
+*.bak
+
+# Operating system
+Thumbs.db
+.DS_Store
